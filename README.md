@@ -1,80 +1,100 @@
-# SWEXP Module 02 — Professional Git & GitHub
+# SWEXP Module 2 — Professional Git & GitHub
 
-**Theme:** Working like a professional software engineering team.
+> **Software Engineering Experience Program**
+> You are not taking a course. You have joined an engineering team as a Junior Software Engineer on
+> *Project Forge*, and this module is your rotation owning the team's **source control and delivery
+> workflow** — branching, reviewed pull requests, protected branches, CI gates, incident response,
+> history hygiene, and disciplined releases.
 
-You are a **Junior Software Engineer** on *Project Forge*, a SaaS product built by a distributed team. This module takes you from "I can save a file" to operating Git and GitHub the way a professional engineer does: branching, reviewed pull requests, protected branches, CI gates, incident response, history hygiene, and disciplined releases. Every lesson is framed as an **engineering ticket** you close, with a hands-on lab, an investigation, and an AI-verification exercise.
+---
+
+## What This Module Is
+
+This repository is an **interactive, autograded starter workspace**. Instead of reading about Git,
+you *do* Git: each lab hands you a realistic repository scenario and asks you to complete a small
+shell script (`solution.sh`) that performs the right Git operations. A test harness builds a fresh
+throwaway repo, runs your script against it, and checks the resulting Git **state** — branches,
+commits, tags, ignored files, scrubbed history. When the tests are green, you've demonstrated the
+skill for real.
+
+The lessons, deep dives, and reflection prompts live in your **LMS notebook**. This repo is where
+you build the muscle memory and where the autograder scores your work.
 
 ## How You Work Here
 
-| Step | What it means |
-|------|---------------|
-| Pick up a ticket | Each lesson is a ticket (`GIT-1048`, `SEC-5001`, …) with acceptance criteria |
-| Read before you change | Investigate history and context first |
-| Work on a branch | `main` is always releasable; all work happens on branches |
-| Open a PR | Code reaches `main` only through reviewed, CI-passing pull requests |
-| Verify, don't trust | Use AI as a tool, but **draft → verify → log** everything |
-| Document | Keep an engineering notebook as your professional record |
+```
+1. Open a lab folder under labs/ (start at lab-01-investigate).
+2. Read its README.md — it states exactly what the solution.sh must do.
+3. Edit solution.sh, replacing each # TODO with real Git commands.
+4. Run the tests:   npm test           (everything)
+                    npx bats labs/<lab>/tests   (one lab)
+5. Iterate until green. Then move to the next lab.
+6. Finish with assignments/capstone.
+```
 
-**The golden rule, throughout:** *never run a Git command you can't explain — especially history-changing ones* (`reset`, `rebase`, `filter-repo`, force-push).
+Each `solution.sh`:
+- starts as a stub with only `# TODO`s — **a fresh checkout fails the tests on purpose**;
+- takes the target repo/directory as its first argument (`$1`) and operates inside it, so every
+  test runs in isolation;
+- uses `#!/usr/bin/env bash` and `set -euo pipefail`.
 
-## Learning Outcomes
+**The golden rule:** never run a Git command — or paste one from an AI — that you cannot explain.
+That matters most for the history-changing labs (`reset`, `rebase`, `filter-branch`, recovery).
 
-By the end you will be able to:
-- Use Git's core model fluently — staging, commits, branches, merges — and explain *why*, not just *how*.
-- Collaborate on GitHub: remotes, synchronization, pull requests, code review, and issue-based planning.
-- Govern a repository with branch protection, CODEOWNERS, and required CI checks.
-- Diagnose and fix a failing CI pipeline by fixing the cause, not bypassing the check.
-- Rewrite history safely, recover "lost" work, and respond to a security incident in the correct order.
-- Choose and justify a branching/collaboration model, and ship disciplined, versioned releases.
+## Scoring
 
-## Lesson Index
+```bash
+npm install          # one time — installs the bats test runner
+npm test             # run every lab's tests
+npm run check        # shell-syntax gate (bash -n) on every solution.sh
+npm run grade        # full autograde: per-exercise score + Markdown report
+```
 
-| # | Lesson | Competency | Ticket |
-|---|--------|-----------|--------|
-| 0 | Welcome to the Engineering Organization | Environment & Git Fundamentals | GIT-1000 |
-| 1 | Investigate an Existing Repository | Repository Investigation | GIT-1010 |
-| 2 | Save Your First Feature | Committing & Staging | GIT-1021 |
-| 3 | Develop Your First Feature | Branching | GIT-1035 |
-| 4 | Merge the Team's Work | Merging & Conflict Resolution | GIT-1048 |
-| 5 | Recover from a Bad Change | Undoing & Recovering | GIT-1060 |
-| 6 | Connect to the Engineering Platform | Remotes & Platform Auth | COLLAB-2001 |
-| 7 | Synchronize with the Engineering Team | Synchronization | COLLAB-2014 |
-| 8 | Open Your First Pull Request | PRs & Code Review | COLLAB-2028 |
-| 9 | Plan the Sprint | Planning & Issue Tracking | COLLAB-2040 |
-| 10 | Protect the Production Branch | Repository Governance | GOV-3001 |
-| 11 | Investigate a Failed CI Pipeline | CI/CD | CI-4001 |
-| 12 | Rewrite History Professionally | History Rewriting | GIT-1099 |
-| 13 | Recover the Lost Work | Data Recovery | GIT-1112 |
-| 14 | Respond to a Repository Security Incident | Security Incident Response | SEC-5001 |
-| 15 | Scale the Engineering Organization | Scaling & Collaboration Models | COLLAB-2099 |
-| 16 | Release Day | Release Engineering | REL-6001 |
-| 17 | Project Forge Sprint 1 Capstone | Integrated Delivery | FORGE-9000 |
+`npm run grade` prints a score table and writes `grade-report.md`. The same grader runs in CI on
+every push and pull request (`.github/workflows/autograde.yml`) and comments your score on the PR.
+You're done when every exercise is green and the syntax gate is clean.
 
-The module flows through six phases: **Foundations / Local Git** (0–5) → **Platform & Collaboration** (6–9) → **Governance & Automation** (10–11) → **Advanced Git** (12–14) → **Scale & Delivery** (15–16) → **Capstone** (17).
+## Exercises
+
+| Exercise | Skill | Gradable core |
+|----------|-------|---------------|
+| `labs/lab-01-investigate` | Repository investigation | Attribute a planted bug via `git log -S` / blame |
+| `labs/lab-02-commit-staging` | Committing & staging | Clean commit; `.gitignore` keeps a secret + artifact out |
+| `labs/lab-03-branching` | Branching | Feature branch one commit ahead; `main` untouched |
+| `labs/lab-04-merging` | Merging & conflicts | Resolve a real conflict; merge commit, no markers |
+| `labs/lab-05-undo-recover` | Undo & recover | Revert a bad commit (history preserved) |
+| `labs/lab-07-sync` | Synchronization | Integrate a moved `origin/main`, then push |
+| `labs/lab-09-sprint-planning` | Planning | Author well-formed issues + a sprint milestone |
+| `labs/lab-10-governance` | Repository governance | CODEOWNERS routing + a `pre-receive` branch guard |
+| `labs/lab-11-ci-debug` | CI/CD | Fix the test bug + the lint error so CI goes green |
+| `labs/lab-12-rewrite-history` | History rewriting | Squash/reword/drop into clean local history |
+| `labs/lab-13-recover-lost-work` | Data recovery | Recover orphaned commits via `git reflog` |
+| `labs/lab-14-security-incident` | Incident response | Scrub a leaked secret from all history + prevent |
+| `labs/lab-16-release` | Release engineering | Annotated SemVer tag, changelog, hotfix from a tag |
+| `assignments/capstone` | Integrated delivery | A full Sprint-1 git core: structure → branch → merge → release |
+
+> **Live-GitHub work** (real SSH remotes, pull requests, branch protection settings, CI runs, forks)
+> can't be checked by an offline grader. Those steps — and lessons 0, 6, 8, and 15 — are completed
+> and evidenced in your **LMS notebook**; the labs above grade the local Git craft that underpins them.
 
 ## Repository Layout
 
 ```
 .
-├── README.md                      # this file
-├── MODULE_SYLLABUS.md             # pacing, structure, deliverables
-├── LEARNER_GUIDE.md               # how to operate as an engineer here
-├── INSTRUCTOR_GUIDE.md            # facilitation and assessment
-├── COMPETENCY_MATRIX.md           # lesson → competency → skills
-├── ASSESSMENT_RUBRIC.md           # grading weights and performance levels
-├── Lesson_00.md … Lesson_17.md    # the 18 lessons
-├── labs/                          # hands-on labs + reproducible generators
-├── solutions/                     # worked solutions / answer keys
-├── resources/                     # cheatsheet, guides, glossary, templates
-├── assignments/                   # submission templates + capstone brief
-└── instructor-notes/              # per-lesson facilitation notes
+├── README.md                  ← you are here
+├── package.json               ← test / check / grade scripts (bats)
+├── scripts/grade.mjs          ← autograder (per-exercise TAP + syntax gate)
+├── .github/workflows/         ← CI autograde workflow
+├── .devcontainer/             ← zero-setup Codespaces / Dev Containers env
+├── labs/<lab>/                ← README.md + solution.sh (+ fixtures) + tests/*.bats
+├── assignments/               ← capstone/ + submission templates
+└── resources/                 ← cheatsheet, branching/commit/PR guides, glossary, templates
 ```
 
 ## Getting Started
 
-1. Read `resources/environment-setup.md` and get Git ≥ 2.30 working with your identity configured.
-2. Start your engineering notebook from `resources/engineering-notebook-template.md`.
-3. Open `Lesson_00.md` and pick up your first ticket.
-4. Keep `resources/git-command-cheatsheet.md` and `resources/troubleshooting-playbook.md` open as you work.
-
-Labs are **local-first**: scenarios are built by copy-paste generators in throwaway directories, and platform features (PRs, branch protection, CI) include offline fallbacks so you're never blocked. The GitHub-based paths are the real thing layered on top.
+1. Open this repo in a Dev Container or Codespace (`.devcontainer/` gives you Git, Node, Python, and
+   the `gh` CLI), or just ensure Git ≥ 2.30 and Node ≥ 20 locally.
+2. `npm install`.
+3. Open `labs/lab-01-investigate/README.md` and complete its `solution.sh`.
+4. `npm test` until green, then move on. Keep `resources/git-command-cheatsheet.md` open as you work.
